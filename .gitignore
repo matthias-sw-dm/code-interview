@@ -1,0 +1,40 @@
+# IDEs
+.idea/
+.vscode/
+
+# OS Specific
+*.DS_Store
+
+# Environments
+.venv/
+*.env
+# … except the committed defaults file which contains no secrets
+!.env.defaults
+
+# Builds
+dist
+code-interview.zip
+*.egg-info
+
+# Cache files
+__pycache__/
+.cache/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Opentofu
+.terraform/
+
+# Tests
+.coverage
+html-coverage
+report.html
+coverage.xml
+
+# Local files
+local/
+*.local
+
+# ML exercise output
+predictions.csv

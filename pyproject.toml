@@ -1,0 +1,70 @@
+[project]
+name = "code-interview"
+version = "1.0.0"
+description = "Exercises for code interview at dmTECH"
+readme = "README.md"
+requires-python = "~=3.14.0"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "commitizen==4.18.1",
+  "lefthook==2.1.14",
+  "mdformat==1.0.0",
+  "mdformat-frontmatter==2.1.2",
+  "pyproject-fmt==2.29.4",
+  "ruff==0.16.8",
+  "rust-just==1.58.0",
+  "toml-sort==0.25.0",
+  "treefmt==2.3.1",
+  "ty==0.0.82",
+  "yamlfix==1.19.1",
+]
+test = [ "httpx>=0.28.0", "pytest==9.1.1", "pytest-asyncio==1.4.0", "pytest-cov==7.1.0" ]
+
+[tool.uv]
+constraint-dependencies = [
+  "aiohttp>=3.14.3",
+  "cryptography>=50.0.0",
+  "mako>=1.3.12",
+  "starlette>=1.3.1",
+  "urllib3>=2.7.0"
+]
+sources.code_interview = { workspace = true }
+workspace.members = [
+  "exercises/02_fastapi_refactoring",
+  "exercises/03_fastapi_feature",
+  "exercises/08_ml_classification",
+  "exercises/09_fastapi_review",
+  "exercises/11_anonymization_service"
+]
+
+##########################################################
+# Lint
+##########################################################
+[tool.ruff]
+line-length = 120
+cache-dir = ".cache/ruff_cache"
+lint.select = [ "E", "F", "I", "W" ]
+lint.ignore = [ "E501" ]
+
+[tool.ty]
+src.exclude = [
+  "**/*.egg-info/**",
+  "**/.cache/**",
+  "**/.venv/**",
+  "**/__pycache__/**",
+  "**/build/**",
+  "**/dist/**",
+  "**/local/**",
+  "exercises/**",
+]
+
+[tool.yamlfix]
+line_length = 120
+explicit_start = "true"
+none_representation = "null"
+whitelines = 1
+section_whitelines = 1
+sequence_style = "block_style"
+preserve_quotes = true

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "model": "opusplan",
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.dm.de)",
+      "Read(**/*.md)",
+      "Edit(**/*.md)"
+    ],
+    "deny": [
+      "WebFetch(domain:pypi.org)",
+      "WebFetch(domain:registry.npmjs.com)",
+      "Read(./vault/**)",
+      "Read(**/vault/**)",
+      "Edit(./vault/**)",
+      "Edit(**/vault/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "excludedCommands": [
+      "docker *",
+      "rm *"
+    ],
+    "filesystem": {
+      "allowWrite": [
+        "~/.claude/skills",
+        "/tmp/build",
+        "~/.kube"
+      ],
+      "denyWrite": [
+        "./.claude/settings.json",
+        "./.claude/settings.local.json"
+      ],
+      "denyRead": [
+        "~/.aws/credentials",
+        "~/.config/gws/credentials.enc"
+      ]
+    }
+  }
+}

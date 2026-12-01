@@ -1,0 +1,34 @@
+---
+colors: true
+
+output:
+  - summary
+  - failure
+  - success
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: uv sync
+      run: uv sync --all-groups --all-packages
+      glob: '{pyproject.toml,uv.lock}'
+      stage_fixed: true
+    - name: treefmt
+      run: treefmt
+      stage_fixed: true
+    - name: ty
+      run: ty check
+      glob: '*.py'
+      skip:
+        - ref: interviewees/*
+    - name: ruff
+      run: ruff check --fix --show-fixes
+      glob: '*.py'
+      stage_fixed: true
+      skip:
+        - ref: interviewees/*
+
+commit-msg:
+  commands:
+    commitizen:
+      run: cz check --commit-msg-file {1}

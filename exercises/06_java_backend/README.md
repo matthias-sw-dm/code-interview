@@ -10,7 +10,3 @@
 
 - Empty Spring Boot project
 - Build a Todo backend (see `INSTRUCTIONS.md`)
-
-## Evaluation
-
-- Services / Modules

@@ -1,0 +1,20 @@
+[project]
+name = "11-anonymization-service"
+version = "0.1.0"
+description = "FastAPI exercise - HTTP service around a spaCy anonymizer"
+requires-python = "~=3.14.0"
+dependencies = [
+  "en-core-web-sm",
+  "fastapi>=0.115.0",
+  "spacy>=3.8.12",
+  "uvicorn[standard]>=0.34.0",
+]
+
+[tool.uv]
+# The model is not on PyPI, it is installed from the spaCy GitHub release (about 12 MB).
+sources.en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[tool.pytest]
+ini_options.asyncio_mode = "auto"
+ini_options.pythonpath = [ "." ]
+ini_options.testpaths = [ "tests" ]

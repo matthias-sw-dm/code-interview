@@ -1,0 +1,93 @@
+# ------------------------------------------------------------------------------
+# Global excludes
+# (Belt-and-braces: treefmt's git walker already skips untracked paths.)
+# ------------------------------------------------------------------------------
+
+excludes = [
+  # Environments
+  "**/.venv/**",
+  # Builds
+  "**/build/**",
+  "**/dist/**",
+  "**/tmp/**",
+  "**/*.egg-info/**",
+  # Caches
+  "**/__pycache__/**",
+  "**/.cache/**",
+  "**/.ruff_cache/**",
+  "**/.pytest_cache/**",
+  "**/.ty_cache/**",
+  # Infrastructure
+  "**/.terraform/**",
+  "**/.terraform.lock.hcl",
+  # Data & local scratch
+  "**/data/**",
+  "**/notebooks/**",
+  "**/models_cache/**",
+  "**/local/**"
+]
+
+# ------------------------------------------------------------------------------
+# Formatters
+# ------------------------------------------------------------------------------
+[formatter.just]
+# `just --fmt` rejects positional file arguments, but treefmt always appends
+# the matched paths — so loop over them via --justfile.
+command = "bash"
+options = ["-c", "for f in \"$@\"; do just --fmt --unstable --justfile \"$f\"; done", "--"]
+includes = ["Justfile"]
+
+[formatter.markdown]
+command = "mdformat"
+options = ["--no-codeformatters"]
+includes = ["*.md"]
+
+[formatter.pyproject]
+# Sorts dependency arrays (among other normalization). Keep exact `==x.y.0`
+# pins intact and skip trove-classifier generation (internal apps).
+# pyproject-fmt exits 1 both after rewriting a file and on real errors, and
+# treefmt treats any non-zero exit as failure — so format first (diff output
+# silenced), then let a --check pass provide the authoritative exit code.
+command = "bash"
+options = [
+  "-c",
+  "pyproject-fmt --keep-full-version --no-generate-python-version-classifiers \"$@\" > /dev/null; pyproject-fmt --check -n --keep-full-version --no-generate-python-version-classifiers \"$@\"",
+  "--"
+]
+includes = [
+  "pyproject.toml",
+  "**/pyproject.toml"
+]
+
+[formatter.python]
+command = "ruff"
+options = ["format"]
+includes = ["*.py"]
+
+[formatter.tofu]
+command = "tofu"
+options = ["fmt"]
+includes = ["*.tofu"]
+
+[formatter.toml]
+command = "toml-sort"
+options = ["--in-place"]
+includes = ["*.toml"]
+excludes = [
+  # Formatted by pyproject-fmt instead
+  "pyproject.toml",
+  "**/pyproject.toml"
+]
+
+[formatter.yaml]
+command = "yamlfix"
+options = ["--config-file", "pyproject.toml"]
+includes = [
+  "*.yaml",
+  "*.yml"
+]
+excludes = [
+  # Cloud Foundry rejects manifests with wrapped long lines
+  "cloudfoundry/manifest.yml",
+  "**/cloudfoundry/manifest.yml"
+]
